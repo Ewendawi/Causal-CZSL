@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-01-01T14:34:19+00:00",
+  "embedding_dim": 512,
+  "features": {
+    "embeddings_sha256": "88b12578cd0f631c17cb6aa5a2be22ce0460fb20be239301f0b8c829efef0366",
+    "index_sha256": "42935ca8577268c9e042a4033b173e32084ec04d3f38dd68533fd20282a7a736"
+  },
+  "kmeans": {
+    "inertia": 8954.962588374445,
+    "k": 10
+  },
+  "n_samples": 63440,
+  "outputs": {
+    "env_ids_csv": "env_ids_seed42_pca32_k10.csv",
+    "env_ids_sha256": "7f2bbee9073b73390e8c0a752bb5bea26fccb80e4bdcd797e5abcfcaf1a9a28b",
+    "kmeans_model": "kmeans_seed42_pca32_k10.joblib",
+    "pca_model": "pca_seed42_pca32_k10.joblib"
+  },
+  "pca": {
+    "dim": 32,
+    "variance_explained_ratio_sum": 0.5023689472579603
+  },
+  "schema_version": 1,
+  "seed": 42,
+  "versions": {
+    "sklearn": "1.7.2"
+  }
+}

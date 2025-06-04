@@ -1,0 +1,10 @@
+# Split job config for `python -m scripts.splits --config ...`
+command: csv
+dataset: mit_states
+index: data/mit_states/mit_states_index.csv
+out: data/mit_states/splits
+seed: 0
+strategy: by_pair
+val_frac: 0.1
+test_frac: 0.1
+with_key: pair

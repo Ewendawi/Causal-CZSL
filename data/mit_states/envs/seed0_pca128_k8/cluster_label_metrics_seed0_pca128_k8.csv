@@ -1,0 +1,3 @@
+target,ami,nmi,ari,purity,conditional_entropy_nats,conditional_entropy_normalized,n_clusters,n_classes
+obj,0.308032,0.310550,0.027723,0.045145,4.268495,0.775912,8,245
+attr,0.194686,0.196331,0.026793,0.154382,3.616511,0.760796,8,116

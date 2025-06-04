@@ -1,0 +1,15 @@
+index_csv: data/mit_states/mit_states_index.csv
+cache_dir: data/mit_states/cache
+
+# run_dir: artifacts/runs/baseline/mit_states_seed0
+# split_file: data/mit_states/splits/mit_states_splits.csv
+
+run_dir: artifacts/runs/causal_full/mit_states_seed0
+split_file: data/mit_states/splits/bias_split_seed0.json
+
+# out: artifacts/reports/baseline_seed0.json
+
+# Optional:
+# batch_size: 512
+# probes: true
+# probe_seed: 0

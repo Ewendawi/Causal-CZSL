@@ -1,0 +1,71 @@
+
+dataset: mit_states
+index_csv: data/mit_states/mit_states_index.csv
+cache_dir: data/mit_states/cache
+run_dir: artifacts/runs/causal_full
+seed: 0
+# Training device: {cpu, cuda, cuda:0, mps, auto}
+device: auto
+
+split_file: data/mit_states/splits/bias_split_seed0.json
+
+# env_csv: data/mit_states/envs/seed42_pca32_k10/env_ids_seed42_pca32_k10.csv
+env_csv: data/mit_states/envs/seed42_pca32_k10_residpair/env_ids_seed42_pca32_k10_residpair.csv
+
+epochs: 20
+batch_size: 256
+optimizer: adamw
+lr: 0.0001
+weight_decay: 0.01
+temperature: 0.07
+patience: 50 # early stopping patience (in epochs) on val_top1
+
+normalize_image_embeddings: true
+normalize_pair_embeddings: true
+
+# sampled contrastive loss + hard negatives
+loss: softmax
+# loss: sampled_nce
+n_negatives: 255
+n_neg_same_attr: 64
+n_neg_same_obj: 64
+n_neg_random: 127
+
+# composition
+composition: gated_interaction # add | gated_interaction
+
+# encourage attribute/object disentanglement
+decouple_lambda: 0
+
+# Invariance penalty 
+lambda_inv: 2.0
+# inv_method options: group_var | group_dro
+inv_method: group_var
+
+# env probe
+image_adapter: mlp # none | linear | mlp
+image_adapter_hidden_dim: 512
+image_adapter_dropout: 0.1
+
+enable_env_probe: true
+env_probe_hidden_dim: 64
+env_probe_lr_mult: 1.0  # Increase learning rate for the probe
+
+env_probe_condition: none # none | pair | obj
+env_probe_condition_dim: 64
+
+posthoc_env_probe_lr: 0.005
+posthoc_env_probe_epochs: 3
+
+# Adversarial env confusion 
+lambda_adv: 1.0
+gamma_adv_max: 1.0
+gamma_adv_warmup_epochs: 1
+gamma_adv_ramp_epochs: 3
+
+
+# Generalized closed-world metrics (GZSL): Seen/Unseen/Harmonic Mean + bias-sweep AUC.
+# The sweep adds a constant to all unseen-pair logits: `logit_unseen += bias`.
+# eval_bias_min: -5.0
+# eval_bias_max: 5.0
+# eval_bias_steps: 81

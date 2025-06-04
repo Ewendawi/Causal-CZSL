@@ -1,0 +1,91 @@
+{
+  "cluster_label_metrics": {
+    "attr": {
+      "ami": 0.012412593882516615,
+      "ari": 0.004946615324482145,
+      "conditional_entropy_nats": 4.183116503924085,
+      "conditional_entropy_normalized": 0.879990982762966,
+      "n_classes": 116,
+      "n_clusters": 10,
+      "nmi": 0.01491779059588267,
+      "purity": 0.15294766708701135
+    },
+    "obj": {
+      "ami": 0.017119196399656613,
+      "ari": 0.001049249650166199,
+      "conditional_entropy_nats": 5.343993612674006,
+      "conditional_entropy_normalized": 0.9714129764770395,
+      "n_classes": 245,
+      "n_clusters": 10,
+      "nmi": 0.02158436600102578,
+      "purity": 0.013051702395964692
+    }
+  },
+  "env_csv": "data/mit_states/processed_envs_residualized/seed42_pca32_k10_residpair/env_ids_seed42_pca32_k10_residpair.csv",
+  "env_dependency_metrics": {
+    "env_from_attr": {
+      "h_y_given_x_nats": 2.2220186349537956,
+      "h_y_nats": 2.2705173611656457,
+      "hy_given_x_fraction_of_hy": 0.9786397906303823,
+      "majority_accuracy": 0.16399747793190417,
+      "mi_fraction_of_hy": 0.021360209369617727,
+      "mutual_info_nats": 0.04849872621185014,
+      "n": 63440,
+      "n_x": 116,
+      "n_y": 10
+    },
+    "env_from_obj": {
+      "h_y_given_x_nats": 2.187443618240366,
+      "h_y_nats": 2.2705173611656457,
+      "hy_given_x_fraction_of_hy": 0.9634119763424178,
+      "majority_accuracy": 0.18130517023959647,
+      "mi_fraction_of_hy": 0.036588023657582174,
+      "mutual_info_nats": 0.08307374292527969,
+      "n": 63440,
+      "n_x": 245,
+      "n_y": 10
+    },
+    "env_from_pair": {
+      "h_y_given_x_nats": 2.013100328163288,
+      "h_y_nats": 2.2705173611656457,
+      "hy_given_x_fraction_of_hy": 0.8866262652710112,
+      "majority_accuracy": 0.23385876418663304,
+      "mi_fraction_of_hy": 0.11337373472898878,
+      "mutual_info_nats": 0.2574170330023575,
+      "n": 63440,
+      "n_x": 2207,
+      "n_y": 10
+    }
+  },
+  "flag_reasons": [],
+  "flagged": false,
+  "grid_images": [
+    "cluster_6.png",
+    "cluster_7.png",
+    "cluster_1.png"
+  ],
+  "grids_dir": "data/mit_states/processed_envs_residualized/seed42_pca32_k10_residpair/grids_seed42_pca32_k10_residpair",
+  "images_root": "data/mit_states/release_dataset/images",
+  "index_csv": "data/mit_states/mit_states_index.csv",
+  "probe": {
+    "attr": {
+      "accuracy": 0.15308953341740228,
+      "majority_accuracy": 0.15271122753620148,
+      "n_classes": 116,
+      "n_test": 15860,
+      "n_train": 47580
+    },
+    "obj": {
+      "accuracy": 0.01197982345523329,
+      "majority_accuracy": 0.00750315235927701,
+      "n_classes": 245,
+      "n_test": 15860,
+      "n_train": 47580
+    }
+  },
+  "schema_version": 1,
+  "tag": "seed42_pca32_k10_residpair",
+  "threshold": {
+    "max_over_majority_delta": 0.1
+  }
+}

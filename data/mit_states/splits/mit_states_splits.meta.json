@@ -1,0 +1,12 @@
+{
+  "n_keys": 2207,
+  "seed": 0,
+  "split_counts": {
+    "test": 6813,
+    "train": 50477,
+    "val": 6150
+  },
+  "strategy": "by_pair",
+  "test_frac": 0.1,
+  "val_frac": 0.1
+}

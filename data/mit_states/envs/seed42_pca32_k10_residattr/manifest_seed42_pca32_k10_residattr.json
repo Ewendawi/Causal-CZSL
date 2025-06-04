@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-01-04T20:41:11+00:00",
+  "embedding_dim": 512,
+  "features": {
+    "embeddings_sha256": "88b12578cd0f631c17cb6aa5a2be22ce0460fb20be239301f0b8c829efef0366",
+    "index_sha256": "42935ca8577268c9e042a4033b173e32084ec04d3f38dd68533fd20282a7a736"
+  },
+  "kmeans": {
+    "inertia": 8377.326391733923,
+    "k": 10
+  },
+  "n_samples": 63440,
+  "outputs": {
+    "env_ids_csv": "env_ids_seed42_pca32_k10_residattr.csv",
+    "env_ids_sha256": "1ce8ed8eb6002bd198ac898a537479d8fa5e58442a851d1ef5e82610a695e9ce",
+    "kmeans_model": "kmeans_seed42_pca32_k10_residattr.joblib",
+    "pca_model": "pca_seed42_pca32_k10_residattr.joblib"
+  },
+  "pca": {
+    "dim": 32,
+    "variance_explained_ratio_sum": 0.45622694699072514
+  },
+  "preprocess": {
+    "residualize": {
+      "alpha": 0.0,
+      "max_group_count": 9687.0,
+      "method": "group_mean",
+      "min_group_count": 23.0,
+      "n_groups": 116.0
+    },
+    "residualize_by": "attr"
+  },
+  "schema_version": 1,
+  "seed": 42,
+  "versions": {
+    "sklearn": "1.7.2"
+  }
+}

@@ -1,0 +1,21 @@
+# Split job config for `python -m scripts.splits --config ...`
+command: bias
+env: data/mit_states/envs/seed42_pca32_k10/env_ids_seed42_pca32_k10.csv
+index: data/mit_states/mit_states_index.csv
+out: data/mit_states/splits
+seed: 0
+
+# Bias split parameters 
+min_train_per_pair: 4
+min_ood_per_pair: 4
+max_train_envs: 2
+val_frac: 0.10
+id_test_frac: 0.0
+fail_on_problematic_pairs: false
+require_ood_pairs: true
+
+# Optional: hold out some pairs entirely as a CZSL unseen-pair test split.
+# These samples will be labeled as split="test" in the output JSON.
+czsl_test_pair_frac: 0.1
+# czsl_test_n_pairs: 100
+# czsl_test_min_samples_per_pair: 3

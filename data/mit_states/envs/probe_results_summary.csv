@@ -1,0 +1,5 @@
+env_csv,tag,out_dir,status,error,target,accuracy,majority_accuracy,n_classes,n_train,n_test,max_over_majority_delta,flagged,run_flagged,ami,nmi,ari,purity,conditional_entropy_nats,conditional_entropy_normalized
+env_ids_seed0_pca128_k8.csv,seed0_pca128_k8,data/mit_states/envs/seed0_pca128_k8,ok,,obj,0.045586,0.007503,245,47580,15860,0.100000,0,0,0.308032,0.310550,0.027723,0.045145,4.268495,0.775912
+env_ids_seed0_pca128_k8.csv,seed0_pca128_k8,data/mit_states/envs/seed0_pca128_k8,ok,,attr,0.154477,0.152711,116,47580,15860,0.100000,0,0,0.194686,0.196331,0.026793,0.154382,3.616511,0.760796
+env_ids_seed42_pca32_k10.csv,seed42_pca32_k10,data/mit_states/envs/seed42_pca32_k10,ok,,obj,0.054792,0.007503,245,47580,15860,0.100000,0,0,0.328605,0.331660,0.033590,0.054303,4.152767,0.754876
+env_ids_seed42_pca32_k10.csv,seed42_pca32_k10,data/mit_states/envs/seed42_pca32_k10,ok,,attr,0.155107,0.152711,116,47580,15860,0.100000,0,0,0.205423,0.207443,0.030367,0.155344,3.558575,0.748608
