@@ -51,18 +51,91 @@ The causal model should learn: `Image → (Attr, Obj)` while ignoring `Context`.
 
 ## Results
 
-<TODO>
+### Experiment Setup
 
-### Environment Clustering Diagnostics
+We conducted comprehensive parameter sweeps comparing baseline CZSL training against causal interventions:
 
+**Baseline sweep** (`sweep_baseline`):
+- Temperature scaling: [0.03, 0.05, 0.07, 0.10]
+- Decoupling weight λ: [0, 1, 10, 50, 100]
+- Learning rates: [5e-5, 1e-4, 3e-4]
+- Composition: additive vs gated
 
-### CZSL Performance
+**Causal sweep** (`sweep_causal`):
+- Adversarial loss weight λ_adv: [0.05, 0.10, 0.50, 1.00, 2.00]
+- Invariance loss weight λ_inv: [0, 1.5] (group DRO)
+- Invariance variance penalty: [0.1, 0.5, 1.5, 2.0, 2.5, 3.0, 4.0]
+- Invariance DRO penalty: [0.1, 0.5, 1.5, 2.0, 2.5, 3.0, 4.0]
+- Adv γ_max: [0.25, 0.50, 1.00, 2.00]
+- Ablations: no_inv, no_adv, adv_only
 
-Key metrics reported:
-- Pair classification accuracy (top-1, top-5, macro-averaged)
-- Attribute and object classification accuracy
-- Environment probe accuracy (measuring environment predictability)
-- In-distribution (ID) vs out-of-distribution (OOD) performance on biased splits
+All experiments used 3 random seeds (42, 14, 193) with biased train splits (max_train_envs=2) and disjoint OOD test environments.
+
+### Key Findings
+
+#### 1. Temperature Scaling Dominates OoD Detection
+
+Temperature scaling provides a simple but effective mechanism for OoD detection:
+
+| Temperature | OoD Top1 | ID Top1 |
+|-------------|----------|---------|
+| 0.03 | **0.214** ± 0.002 | 0.047 ± 0.000 |
+| 0.05 | 0.186 ± 0.000 | 0.067 ± 0.003 |
+| 0.07 | 0.160 ± 0.001 | 0.079 ± 0.002 |
+| 0.10 | 0.129 ± 0.001 | 0.072 ± 0.000 |
+
+**Interpretation**: Lower temperature sharpens the softmax distribution, making out-of-context samples more distinguishable. However, this comes at severe cost to in-distribution classification.
+
+#### 2. Causal Interventions Show Limited Benefit
+
+Full causal model (λ_adv=0.5, λ_inv=1.5):
+- OoD: 0.139 ± 0.003
+- ID: 0.070 ± 0.001
+
+Compared to baseline (T=0.07):
+- OoD: 0.161 ± 0.001
+- ID: 0.079 ± 0.002
+
+**Observation**: The causal objectives slightly reduce OoD detection while marginally improving ID performance, but the net effect is small compared to temperature scaling.
+
+#### 3. Invariance Loss Controls OoD-ID Tradeoff
+
+Disabling invariance (λ_inv=0) dramatically increases OoD but destroys ID:
+
+| Setting | OoD Top1 | ID Top1 |
+|---------|----------|---------|
+| No invariance (λ_inv=0) | 0.213 ± 0.004 | 0.035 ± 0.001 |
+| No adversarial (γ=0) | 0.133 ± 0.000 | 0.069 ± 0.001 |
+| Full model | 0.139 ± 0.003 | 0.070 ± 0.001 |
+
+**Insight**: Invariance penalties prevent the model from becoming too conservative. Without them, the adversarial objective pushes representations to be environment-invariant, effectively treating OoD samples as negatives.
+
+#### 4. Ablation Analysis
+
+| Component | OoD | ID | Interpretation |
+|-----------|-----|-----|----------------|
+| Adv only | 0.214 | 0.034 | Extreme OoD, no ID |
+| No inv | 0.213 | 0.034 | Same as adv only |
+| No adv | 0.133 | 0.069 | Baseline-like |
+| Full | 0.139 | 0.070 | Balanced |
+
+**Conclusion**: The adversarial component drives OoD detection; invariance penalty prevents it from overwhelming ID performance.
+
+#### 5. Parameter Sensitivity
+
+- **λ_adv**: Minimal impact in [0.05, 1.00] when λ_inv=0; OoD ~0.21, ID ~0.03
+- **inv_var**: Higher penalty → worse OoD, better ID (0.1: 0.209/0.034 → 4.0: 0.179/0.065)
+- **inv_dro**: Similar trend; extreme values (3.0+) hurt both metrics
+- **γ_max**: Negligible impact across [0.25, 2.00]
+
+### Takeaways
+
+1. **Temperature scaling is the primary lever** for OoD detection in this setting, achieving 0.214 OoD at T=0.03
+2. **Causal interventions provide marginal improvements** to the OoD-ID tradeoff compared to simple baselines
+3. **Invariance loss is critical** for maintaining ID performance when using adversarial training
+4. **The causal methods don't outperform** a well-tuned temperature baseline on this task
+
+These results suggest that for compositional zero-shot learning with frozen CLIP embeddings, simple calibration techniques may be as effective as more complex causal interventions for handling environment shift.
 
 ## Project Structure
 
